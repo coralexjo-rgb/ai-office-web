@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI 비서실 · UI 확인용</title>
+  <style>
+    body { margin: 0; font-family: system-ui, sans-serif; background: #2b2a26; }
+    .frames { display: flex; gap: 16px; padding: 16px; align-items: flex-start; }
+    iframe { border: 0; background: #fff; box-shadow: 0 8px 30px rgba(0,0,0,.4); border-radius: 22px; }
+    iframe.mobile { width: 390px; height: 844px; }
+    iframe.desktop { width: 520px; height: 844px; }
+  </style>
+</head>
+<body>
+  <div class="frames">
+    <iframe class="mobile" src="mock.html" title="390px"></iframe>
+    <iframe class="desktop" src="mock.html" title="520px"></iframe>
+  </div>
+</body>
+</html>
