@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#F7F4EC" />
+  <title>AI 비서실</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8F%A2%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="setupBanner" class="banner" hidden>
+    <strong>설정이 필요해요.</strong>
+    <span><code>config.js</code> 의 <code>relayUrl</code> 과 <code>googleClientId</code> 를 실제 값으로 바꾼 뒤 새로고침해 주세요.</span>
+  </div>
+
+  <section id="loginView" class="login" hidden>
+    <div class="login-card">
+      <div class="login-mark">🏢</div>
+      <h1>AI 비서실</h1>
+      <p class="login-sub">피클AI · 메타 뮤즈가 함께 답하는 회의실</p>
+      <div id="gsiButton" class="gsi-slot"></div>
+      <p id="loginMsg" class="login-msg" role="status"></p>
+      <p class="login-foot">허용된 Google 계정으로만 들어올 수 있어요.</p>
+    </div>
+  </section>
+
+  <section id="appView" class="app" hidden>
+    <header class="topbar">
+      <div class="brand">🏢 <span>AI 비서실</span></div>
+      <div class="topbar-right">
+        <span id="whoami" class="whoami"></span>
+        <button id="logoutBtn" class="ghost-btn" type="button">나가기</button>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab is-active" type="button" role="tab" data-tab="office" aria-selected="true">🗂 비서실 지시</button>
+      <button class="tab" type="button" role="tab" data-tab="chat" aria-selected="false">💬 에이전트 채팅방</button>
+    </nav>
+
+    <main class="panes">
+      <section id="officePane" class="pane">
+        <div class="pane-head">
+          <label class="field">
+            <span>대상</span>
+            <select id="officeTarget">
+              <option value="muse">메타 뮤즈</option>
+              <option value="pickle">피클AI</option>
+            </select>
+          </label>
+          <span class="pane-note">한 번 묻고 답을 받아요 · 25초마다 확인</span>
+        </div>
+
+        <div id="officeThread" class="thread" aria-live="polite"></div>
+
+        <div class="composer-wrap">
+          <div id="officeStatus" class="statusline"></div>
+          <form id="officeForm" class="composer">
+            <textarea id="officeInput" rows="2" placeholder="피클AI·메타 뮤즈에게 보낼 지시를 적어 주세요" maxlength="4000"></textarea>
+            <button class="send-btn" type="submit">지시 보내기</button>
+          </form>
+        </div>
+      </section>
+
+      <section id="chatPane" class="pane" hidden>
+        <div class="mode-row">
+          <div class="segmented" role="group" aria-label="질문 방식">
+            <button class="seg is-active" type="button" data-mode="single">💬 1회 질문</button>
+            <button class="seg" type="button" data-mode="meeting">🤝 자동 회의</button>
+          </div>
+          <div id="turnsRow" class="pills" hidden>
+            <button class="pill is-active" type="button" data-turns="4">4턴</button>
+            <button class="pill" type="button" data-turns="6">6턴</button>
+            <button class="pill" type="button" data-turns="8">8턴</button>
+          </div>
+        </div>
+        <p id="chatHint" class="hint"></p>
+
+        <div id="chatThread" class="thread" aria-live="polite"></div>
+
+        <div class="composer-wrap">
+          <div id="chatStatus" class="statusline"></div>
+          <form id="chatForm" class="composer">
+            <div id="chatTargetRow" class="chat-target">
+              <label class="field compact">
+                <span>대상</span>
+                <select id="chatTarget">
+                  <option value="muse">메타 뮤즈</option>
+                  <option value="pickle">피클AI</option>
+                </select>
+              </label>
+            </div>
+            <textarea id="chatInput" rows="2" placeholder="메타 뮤즈에게 한 번 물어볼 내용" maxlength="4000"></textarea>
+            <button class="send-btn" type="submit">보내기</button>
+          </form>
+        </div>
+      </section>
+    </main>
+  </section>
+
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
