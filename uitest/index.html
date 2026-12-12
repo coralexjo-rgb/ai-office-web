@@ -13,9 +13,16 @@
   </style>
 </head>
 <body>
-  <div class="frames">
-    <iframe class="mobile" src="mock.html" title="390px"></iframe>
-    <iframe class="desktop" src="mock.html" title="520px"></iframe>
-  </div>
+  <div class="frames" id="frames"></div>
+  <script>
+    const frames = document.getElementById('frames');
+    const stamp = Date.now();
+    ['mobile', 'desktop'].forEach((cls) => {
+      const frame = document.createElement('iframe');
+      frame.className = cls;
+      frame.src = 'mock.html?t=' + stamp;
+      frames.append(frame);
+    });
+  </script>
 </body>
 </html>
