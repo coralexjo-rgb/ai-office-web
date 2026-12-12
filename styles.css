@@ -354,7 +354,7 @@ button { cursor: pointer; }
 }
 .send-btn:disabled { opacity: 0.5; cursor: default; }
 .chat-target { display: none; }
-.chat-target.is-visible { display: block; }
+.chat-target.is-visible { display: block; flex: 1 0 100%; padding: 0 4px; }
 
 /* --------------------------------------------------------------- responsive */
 @media (max-width: 480px) {
