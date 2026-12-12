@@ -17,6 +17,7 @@
     user: 'aiOffice.user',
     mode: 'aiOffice.mode',
     turns: 'aiOffice.turns',
+    gemini: 'aiOffice.gemini',
   };
   const POLL_MS = { office: 25000, chat: 28000 };
   const TURN_CHOICES = [4, 6, 8];
@@ -24,6 +25,12 @@
     4: ['뮤즈 기획', '피클 실행 검토', '뮤즈 보완', '피클 마무리'],
     6: ['뮤즈 기획', '피클 실행 검토', '뮤즈 보완', '피클 점검', '뮤즈 카피', '피클 마무리'],
     8: ['뮤즈 기획', '피클 실행 검토', '뮤즈 보완', '피클 점검', '뮤즈 카피', '피클 재점검', '뮤즈 정리', '피클 마무리'],
+  };
+  /* 제미나이 검수자를 넣으면 뮤즈 → 검수 → 피클 순서로 돌아간다. */
+  const MEETING_FLOW_GEMINI = {
+    4: ['뮤즈 기획', '검수', '피클 검토', '뮤즈 마무리'],
+    6: ['뮤즈 기획', '검수', '피클 검토', '뮤즈 보완', '재검수', '피클 마무리'],
+    8: ['뮤즈 기획', '검수', '피클 검토', '뮤즈 보완', '재검수', '피클 점검', '뮤즈 정리', '최종 검수'],
   };
 
   const $ = (id) => document.getElementById(id);
@@ -36,6 +43,8 @@
     turns: TURN_CHOICES.includes(Number(sessionStorage.getItem(KEY.turns)))
       ? Number(sessionStorage.getItem(KEY.turns))
       : 4,
+    // 기본값은 꺼짐 — 켜지 않으면 기존 2인 회의 그대로 돈다.
+    gemini: sessionStorage.getItem(KEY.gemini) === '1',
     officeItems: [],
     chatItems: [],
     timer: null,
@@ -63,15 +72,22 @@
   }
 
   function roleOf(source) {
+    if (source === 'gemini') return 'gemini';
     return source === 'pickle' ? 'pickle' : 'muse';
   }
 
   function roleName(source) {
+    if (source === 'gemini') return '제미나이 (검수)';
     return source === 'pickle' ? '피클AI' : '메타 뮤즈';
   }
 
   function roleEmoji(source) {
+    if (source === 'gemini') return '🔎';
     return source === 'pickle' ? '🥒' : '✨';
+  }
+
+  function isSkipNote(item) {
+    return item.source === 'gemini' && /건너뜀/.test(String(item.reply || ''));
   }
 
   function timeLabel(iso) {
@@ -125,7 +141,9 @@
     const line = el('div', 'bubble-name');
     line.append(el('span', null, `${roleName(item.source)} · ${timeLabel(item.replied_at || item.created_at)}`));
     if (isMeeting(item)) line.append(el('span', 'chip', `회의 ${item.turn_index}/${item.max_turns}`));
-    wrap.append(line, el('div', `bubble ${role}`, item.reply || ''));
+    if (role === 'gemini') line.append(el('span', 'chip gemini-chip', '검수'));
+    const bubble = el('div', `bubble ${role}${isSkipNote(item) ? ' is-skip' : ''}`, item.reply || '');
+    wrap.append(line, bubble);
     row.append(wrap);
     return row;
   }
@@ -147,7 +165,7 @@
     const pending = item.status === 'pending';
     const text = pending
       ? `🤝 회의 ${item.turn_index}/${item.max_turns} · ${roleName(item.source)}에게 전달 중`
-      : `🤝 회의 ${item.turn_index}/${item.max_turns} · ${roleName(item.source)} 답변 도착`;
+      : `🤝 회의 ${item.turn_index}/${item.max_turns} · ${roleName(item.source)} ${item.source === 'gemini' ? '검수 완료' : '답변 도착'}`;
     return el('div', 'relay-badge', text);
   }
 
@@ -264,8 +282,9 @@
     const hint = $('chatHint');
     const input = $('chatInput');
     if (state.mode === 'meeting') {
-      const flow = MEETING_FLOW[state.turns] || MEETING_FLOW[4];
-      hint.textContent = `${state.turns}턴 회의 · ${flow.join(' → ')} · 마지막 턴에서 멈춰요`;
+      const flow = (state.gemini ? MEETING_FLOW_GEMINI : MEETING_FLOW)[state.turns] || MEETING_FLOW[4];
+      const prefix = state.gemini ? `${state.turns}턴 회의 · 제미나이 검수 포함` : `${state.turns}턴 회의`;
+      hint.textContent = `${prefix} · ${flow.join(' → ')} · 마지막 턴에서 멈춰요`;
       input.placeholder = `${state.turns}턴 회의 주제를 입력하세요`;
     } else {
       const target = $('chatTarget').value;
@@ -282,6 +301,8 @@
       button.classList.toggle('is-active', button.dataset.mode === state.mode);
     });
     $('turnsRow').hidden = state.mode !== 'meeting';
+    $('geminiRow').hidden = state.mode !== 'meeting';
+    $('geminiToggle').checked = state.gemini;
     document.querySelectorAll('.pill').forEach((button) => {
       button.classList.toggle('is-active', Number(button.dataset.turns) === state.turns);
     });
@@ -452,6 +473,12 @@
 
     $('chatTarget').addEventListener('change', updateComposeHint);
 
+    $('geminiToggle').addEventListener('change', (event) => {
+      state.gemini = Boolean(event.target.checked);
+      sessionStorage.setItem(KEY.gemini, state.gemini ? '1' : '0');
+      updateComposeHint();
+    });
+
     $('officeTarget').addEventListener('change', () => {
       const target = $('officeTarget').value;
       $('officeInput').placeholder =
@@ -479,8 +506,10 @@
         return;
       }
       const payload = { message, meeting_turns: state.mode === 'meeting' ? state.turns : 1 };
-      if (state.mode === 'meeting') payload.target = 'muse';
-      else payload.target = $('chatTarget').value;
+      if (state.mode === 'meeting') {
+        payload.target = 'muse';
+        payload.include_gemini = Boolean(state.gemini);
+      } else payload.target = $('chatTarget').value;
       const ok = await sendMessage(payload);
       if (ok) input.value = '';
     });

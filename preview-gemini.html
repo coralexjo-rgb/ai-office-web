@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI 비서실 · 제미나이 검수 화면 확인용</title>
+  <link rel="stylesheet" href="styles.css?v=4" />
+  <style>
+    body { background: #eee9dd; }
+    .app { box-shadow: 0 6px 20px rgba(0,0,0,.08); }
+  </style>
+</head>
+<body>
+  <!-- 확인용 프레임(검증 후 저장소에서 제거) — app.js 가 만드는 마크업과 같은 클래스를 쓴다. -->
+  <section class="app">
+    <header class="topbar">
+      <div class="brand">🏢 <span>AI 비서실</span></div>
+      <div class="topbar-right">
+        <span class="whoami">coralexjo@gmail.com</span>
+        <button class="ghost-btn" type="button">나가기</button>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab" type="button" role="tab">🗂 비서실 지시</button>
+      <button class="tab is-active" type="button" role="tab">💬 에이전트 채팅방</button>
+    </nav>
+
+    <main class="panes">
+      <section class="pane">
+        <div class="mode-row">
+          <div class="segmented" role="group">
+            <button class="seg" type="button">💬 1회 질문</button>
+            <button class="seg is-active" type="button">🤝 자동 회의</button>
+          </div>
+          <div class="pills">
+            <button class="pill is-active" type="button">4턴</button>
+            <button class="pill" type="button">6턴</button>
+            <button class="pill" type="button">8턴</button>
+          </div>
+          <label class="gemini-toggle">
+            <input type="checkbox" checked />
+            <span>🔎 제미나이(검수자) 참여</span>
+          </label>
+        </div>
+        <p class="hint">4턴 회의 · 제미나이 검수 포함 · 뮤즈 기획 → 검수 → 피클 검토 → 뮤즈 마무리 · 마지막 턴에서 멈춰요</p>
+
+        <div class="thread">
+          <div class="row me">
+            <div class="bubble-wrap">
+              <div class="bubble-name"><span>나 · 23:41</span><span class="chip">회의 1/4</span></div>
+              <div class="bubble me">12월 13일 블로그 글 주제 3개로 회의해줘. 09시 온누리상품권, 13시 충주 코스, 18시 데블스플랜으로 가려고 해.</div>
+            </div>
+          </div>
+
+          <div class="row ai">
+            <div class="avatar muse">✨</div>
+            <div class="bubble-wrap">
+              <div class="bubble-name"><span>메타 뮤즈 · 23:41</span><span class="chip">회의 1/4</span></div>
+              <div class="bubble muse">세 편 모두 예약발행으로 묶고, 첫 글은 온누리상품권 환급 조건을 표로 정리하는 구성이 좋겠습니다. 주 3편 발행이면 검색 노출이 안정적입니다.</div>
+            </div>
+          </div>
+
+          <div class="relay-badge">🤝 회의 2/4 · 제미나이 (검수) 검수 완료</div>
+          <div class="row ai">
+            <div class="avatar gemini">🔎</div>
+            <div class="bubble-wrap">
+              <div class="bubble-name"><span>제미나이 (검수) · 23:42</span><span class="chip">회의 2/4</span><span class="chip gemini-chip">검수</span></div>
+              <div class="bubble gemini">"주 3편이면 노출이 안정적"이라는 근거가 없습니다. 지난 4주 실제 발행량과 비교해 주세요. 또 환급 조건은 시기별로 바뀌므로 12월 기준 공고를 확인해야 합니다. 데블스플랜은 예약 없이 갈 수 있는지, 정원이 찼을 때 대안이 있는지도 빠졌습니다. 3개 주제를 하루에 다 쓰면 깊이가 얕아질 위험이 있습니다.</div>
+            </div>
+          </div>
+
+          <div class="relay-badge">🤝 회의 3/4 · 피클AI 답변 도착</div>
+          <div class="row ai">
+            <div class="avatar pickle">🥒</div>
+            <div class="bubble-wrap">
+              <div class="bubble-name"><span>피클AI · 23:43</span><span class="chip">회의 3/4</span></div>
+              <div class="bubble pickle">지적대로 발행량 근거를 빼고, 온누리상품권은 12월 공고 링크를 본문에 넣겠습니다. 데블스플랜은 예약 페이지와 전화번호를 확인해 대안까지 한 줄로 적겠습니다. 13시 충주 코스는 이동 시간을 30분 단위로 나눠 넣으면 얕아지는 문제를 줄일 수 있습니다.</div>
+            </div>
+          </div>
+
+          <div class="relay-badge">🤝 회의 4/4 · 제미나이 (검수) 검수 완료</div>
+          <div class="row ai">
+            <div class="avatar gemini">🔎</div>
+            <div class="bubble-wrap">
+              <div class="bubble-name"><span>제미나이 (검수) · 23:44</span><span class="chip">회의 4/4</span><span class="chip gemini-chip">검수</span></div>
+              <div class="bubble gemini is-skip">[제미나이 검수 건너뜀: API 한도/연결 오류]</div>
+            </div>
+          </div>
+
+          <div class="row ai">
+            <div class="avatar gemini">🔎</div>
+            <div class="bubble-wrap">
+              <div class="bubble-name"><span>제미나이 (검수) · 23:44</span><span class="chip">회의 2/4</span><span class="chip gemini-chip">검수</span></div>
+              <div class="bubble gemini">긴 주소도 넘치지 않는지 확인합니다. https://www.example.com/very/long/path/that/keeps/going/without/any/spaces/at/all/2026-12-13/notice?id=1234567890&utm_source=dashboard&utm_medium=preview</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="composer-wrap">
+          <div class="statusline is-waiting">⏳ 다음 답변을 기다려요 · 피클AI</div>
+          <form class="composer">
+            <textarea rows="2" placeholder="4턴 회의 주제를 입력하세요"></textarea>
+            <button class="send-btn" type="submit">보내기</button>
+          </form>
+        </div>
+      </section>
+    </main>
+  </section>
+</body>
+</html>

@@ -7,6 +7,8 @@
   --yellow: #fee500;
   --mint: #b7ebd8;
   --lavender: #ded6fa;
+  --gemini: #cfe0f7;
+  --gemini-ink: #1b3350;
   --accent: #1b1b1b;
   --radius: 18px;
   --shadow: 0 8px 24px rgba(28, 27, 25, 0.06);
@@ -212,6 +214,39 @@ button { cursor: pointer; }
 }
 .pill.is-active { background: var(--accent); border-color: var(--accent); color: #fff; }
 
+/* 제미나이(검수자) 참여 토글 — 기본 꺼짐, 켜면 3인 회의 */
+.gemini-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 999px;
+  padding: 5px 11px 5px 9px;
+  font-size: 12px;
+  color: var(--muted);
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.gemini-toggle input {
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  accent-color: #3f6291;
+  flex: 0 0 auto;
+}
+.gemini-toggle:has(input:checked) {
+  background: #e9f0fb;
+  border-color: #b9cbe4;
+  color: var(--gemini-ink);
+  font-weight: 600;
+}
+.gemini-toggle:focus-within {
+  outline: 2px solid rgba(63, 98, 145, 0.35);
+  outline-offset: 2px;
+}
+
 .hint {
   margin: 8px 16px 0;
   font-size: 12px;
@@ -254,6 +289,7 @@ button { cursor: pointer; }
 }
 .avatar.pickle { background: var(--mint); }
 .avatar.muse { background: var(--lavender); }
+.avatar.gemini { background: var(--gemini); }
 
 .bubble-wrap { display: flex; flex-direction: column; gap: 4px; max-width: min(78%, 460px); }
 .row.me .bubble-wrap { align-items: flex-end; }
@@ -276,6 +312,19 @@ button { cursor: pointer; }
 .bubble.me { background: var(--yellow); border-bottom-right-radius: 5px; }
 .bubble.pickle { background: var(--mint); border-bottom-left-radius: 5px; }
 .bubble.muse { background: var(--lavender); border-bottom-left-radius: 5px; }
+/* 검수 말풍선: 배경·글자색을 모두 지정해 라이트/다크 어느 쪽에서도 읽히게 한다 */
+.bubble.gemini {
+  background: #e9f0fb;
+  border: 1px solid #c3d6ef;
+  color: var(--gemini-ink);
+  border-bottom-left-radius: 5px;
+}
+.bubble.gemini.is-skip {
+  background: #f4f3ef;
+  border: 1px dashed #d6d1c6;
+  color: #5b564d;
+  font-size: 13px;
+}
 .bubble.typing { color: var(--muted); font-size: 13px; }
 .bubble.typing span { display: inline-block; animation: blink 1.2s infinite; }
 .bubble.typing span:nth-child(2) { animation-delay: 0.2s; }
@@ -290,6 +339,11 @@ button { cursor: pointer; }
   background: rgba(255, 255, 255, 0.75);
   color: #4b463d;
   border: 1px solid rgba(0, 0, 0, 0.06);
+}
+.chip.gemini-chip {
+  background: #dbe7f8;
+  border-color: #b9cbe4;
+  color: #24405f;
 }
 
 .relay-badge {
@@ -368,6 +422,7 @@ button { cursor: pointer; }
   .bubble { font-size: 14px; padding: 8px 11px; }
   .mode-row { padding: 10px 12px 0; gap: 8px; }
   .seg { padding: 6px 11px; }
+  .gemini-toggle { font-size: 11.5px; padding: 5px 10px 5px 8px; max-width: 100%; }
   .hint { margin: 6px 12px 0; }
   .composer-wrap { padding: 4px 12px calc(10px + env(safe-area-inset-bottom)); }
   .pane-head { padding: 10px 12px 4px; }
